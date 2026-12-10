@@ -2051,7 +2051,7 @@
         "description": "",
         "image": "",
         "sortOrder": 5,
-        "outOfStock": true
+        "outOfStock": false
       }
     ]
   },
