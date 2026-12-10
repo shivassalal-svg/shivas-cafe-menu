@@ -2094,7 +2094,7 @@
         "description": "",
         "image": "",
         "sortOrder": 3,
-        "outOfStock": true
+        "outOfStock": false
       },
       {
         "id": "item-1796907646131-v1xth",
