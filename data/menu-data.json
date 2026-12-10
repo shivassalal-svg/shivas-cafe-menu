@@ -2137,7 +2137,7 @@
         "description": "",
         "image": "",
         "sortOrder": 1,
-        "outOfStock": true
+        "outOfStock": false
       },
       {
         "id": "item-1796907248458-f5ub5",
