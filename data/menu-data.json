@@ -2085,7 +2085,7 @@
         "description": "",
         "image": "",
         "sortOrder": 2,
-        "outOfStock": true
+        "outOfStock": false
       },
       {
         "id": "item-1796907603993-kvcrt",
