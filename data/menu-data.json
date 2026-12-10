@@ -2065,6 +2065,16 @@
     "id": "category-1796907142720",
     "name": "Natural Itams",
     "sortOrder": 35,
-    "items": []
+    "items": [
+      {
+        "id": "item-1796907194100-9ksar",
+        "name": "Chikoo Thick Shake",
+        "price": "300",
+        "description": "",
+        "image": "",
+        "sortOrder": 0,
+        "outOfStock": true
+      }
+    ]
   }
 ]
