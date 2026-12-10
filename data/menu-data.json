@@ -2103,7 +2103,7 @@
         "description": "",
         "image": "",
         "sortOrder": 4,
-        "outOfStock": true
+        "outOfStock": false
       },
       {
         "id": "item-1796907704758-jpr3i",
