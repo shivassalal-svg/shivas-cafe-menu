@@ -2083,6 +2083,15 @@
         "image": "",
         "sortOrder": 1,
         "outOfStock": true
+      },
+      {
+        "id": "item-1796907248458-f5ub5",
+        "name": "Pineapple Thick Shake",
+        "price": "300",
+        "description": "",
+        "image": "",
+        "sortOrder": 2,
+        "outOfStock": true
       }
     ]
   }
