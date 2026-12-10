@@ -2036,15 +2036,6 @@
         "outOfStock": true
       },
       {
-        "id": "item-1796905964192-pbqpw",
-        "name": "Paneer momo Fried",
-        "price": "170",
-        "description": "",
-        "image": "",
-        "sortOrder": 3,
-        "outOfStock": true
-      },
-      {
         "id": "item-1796906017705-i2kqo",
         "name": "Paneer momo Steamed",
         "price": "140",
