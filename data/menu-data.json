@@ -2042,7 +2042,7 @@
         "description": "",
         "image": "",
         "sortOrder": 4,
-        "outOfStock": true
+        "outOfStock": false
       },
       {
         "id": "item-1796906516154-qa954",
