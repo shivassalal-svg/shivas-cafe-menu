@@ -2033,7 +2033,7 @@
         "description": "",
         "image": "",
         "sortOrder": 0,
-        "outOfStock": true
+        "outOfStock": false
       },
       {
         "id": "item-1796906017705-i2kqo",
