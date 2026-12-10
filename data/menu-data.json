@@ -2092,6 +2092,15 @@
         "image": "",
         "sortOrder": 2,
         "outOfStock": true
+      },
+      {
+        "id": "item-1796907290387-xfa6s",
+        "name": "Sitafal Thick Shake",
+        "price": "300",
+        "description": "",
+        "image": "",
+        "sortOrder": 3,
+        "outOfStock": true
       }
     ]
   }
