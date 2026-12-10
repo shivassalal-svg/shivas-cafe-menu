@@ -2068,6 +2068,15 @@
         "image": "",
         "sortOrder": 0,
         "outOfStock": true
+      },
+      {
+        "id": "item-1796907502374-s5tju",
+        "name": "Corn And Cheese Fried",
+        "price": "170",
+        "description": "",
+        "image": "",
+        "sortOrder": 1,
+        "outOfStock": true
       }
     ]
   },
