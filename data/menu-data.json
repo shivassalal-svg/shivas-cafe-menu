@@ -2059,7 +2059,17 @@
     "id": "category-1796905888276",
     "name": "Momos",
     "sortOrder": 34,
-    "items": []
+    "items": [
+      {
+        "id": "item-1796907487358-k2a6m",
+        "name": "Corn And Cheese Steamed",
+        "price": "140",
+        "description": "",
+        "image": "",
+        "sortOrder": 0,
+        "outOfStock": true
+      }
+    ]
   },
   {
     "id": "category-1796907142720",
