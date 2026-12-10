@@ -2086,6 +2086,15 @@
         "image": "",
         "sortOrder": 2,
         "outOfStock": true
+      },
+      {
+        "id": "item-1796907603993-kvcrt",
+        "name": "Mix Veg Fried",
+        "price": "170",
+        "description": "",
+        "image": "",
+        "sortOrder": 3,
+        "outOfStock": true
       }
     ]
   },
