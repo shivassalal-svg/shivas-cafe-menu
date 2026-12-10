@@ -2074,6 +2074,15 @@
         "image": "",
         "sortOrder": 0,
         "outOfStock": true
+      },
+      {
+        "id": "item-1796907216872-1df02",
+        "name": "Mango Thick Shake",
+        "price": "300",
+        "description": "",
+        "image": "",
+        "sortOrder": 1,
+        "outOfStock": true
       }
     ]
   }
