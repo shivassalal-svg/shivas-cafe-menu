@@ -2025,6 +2025,16 @@
     "id": "category-1796905733839",
     "name": "Cold Drinks",
     "sortOrder": 33,
-    "items": []
+    "items": [
+      {
+        "id": "item-1796905775986-4r2hc",
+        "name": "Coca Cola With Ice",
+        "price": "50",
+        "description": "",
+        "image": "",
+        "sortOrder": 0,
+        "outOfStock": true
+      }
+    ]
   }
 ]
