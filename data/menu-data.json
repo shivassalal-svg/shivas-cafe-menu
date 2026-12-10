@@ -2101,6 +2101,15 @@
         "image": "",
         "sortOrder": 3,
         "outOfStock": true
+      },
+      {
+        "id": "item-1796907324665-o4xoz",
+        "name": "Strawberry Thick Shake",
+        "price": "300",
+        "description": "",
+        "image": "",
+        "sortOrder": 4,
+        "outOfStock": true
       }
     ]
   }
