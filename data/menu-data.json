@@ -2052,6 +2052,15 @@
         "image": "",
         "sortOrder": 6,
         "outOfStock": true
+      },
+      {
+        "id": "item-1796967952760-npe1t",
+        "name": "Fanta With Ice",
+        "price": "50",
+        "description": "",
+        "image": "",
+        "sortOrder": 7,
+        "outOfStock": true
       }
     ]
   },
