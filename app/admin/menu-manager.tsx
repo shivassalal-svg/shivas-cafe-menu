@@ -124,15 +124,35 @@ async function compressImage(file: File): Promise<string> {
   });
 }
 
+const FINAL_MENU_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://shivas-cafe-menu.vercel.app/";
+
 async function requestMenu(action: Record<string, string>) {
   const response = await fetch("/api/menu", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(action),
   });
-  const body = (await response.json()) as { error?: string } | Category[];
-  if (!response.ok) throw new Error((body as { error?: string })?.error || "Could not save changes.");
-  return body as Category[];
+  const text = await response.text();
+  let body: { error?: string } | Category[] | null = null;
+  try {
+    body = text ? (JSON.parse(text) as { error?: string } | Category[]) : null;
+  } catch {
+    body = null;
+  }
+  if (!response.ok) {
+    const errMsg =
+      body && !Array.isArray(body) && typeof body.error === "string"
+        ? body.error
+        : response.status === 413
+          ? "Photo is too large to upload. Please choose a smaller image."
+          : `Could not save changes (HTTP ${response.status}).`;
+    throw new Error(errMsg);
+  }
+  if (!Array.isArray(body)) {
+    throw new Error("Unexpected response from server while saving menu.");
+  }
+  return body;
 }
 
 export function MenuManager({ ownerName }: { ownerName: string }) {
@@ -142,14 +162,26 @@ export function MenuManager({ ownerName }: { ownerName: string }) {
   const [newCategory, setNewCategory] = useState("");
   const [message, setMessage] = useState("Loading menu…");
   const [busy, setBusy] = useState(false);
-  const [menuUrl, setMenuUrl] = useState("");
+  const menuUrl = FINAL_MENU_URL;
 
   useEffect(() => {
-    setMenuUrl(new URL("/", window.location.origin).toString());
     fetch("/api/menu", { cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok) throw new Error("Could not load menu.");
-        return (await response.json()) as Category[];
+        const text = await response.text();
+        let body: { error?: string } | Category[] | null = null;
+        try {
+          body = text ? (JSON.parse(text) as { error?: string } | Category[]) : null;
+        } catch {
+          body = null;
+        }
+        if (!response.ok || !Array.isArray(body)) {
+          const errMsg =
+            body && !Array.isArray(body) && typeof body.error === "string"
+              ? body.error
+              : "Could not load menu.";
+          throw new Error(errMsg);
+        }
+        return body;
       })
       .then((data) => {
         setMenu(data);
@@ -159,22 +191,21 @@ export function MenuManager({ ownerName }: { ownerName: string }) {
   }, []);
 
   const qrUrl = useMemo(
-    () =>
-      menuUrl
-        ? `https://api.qrserver.com/v1/create-qr-code/?size=480x480&format=png&data=${encodeURIComponent(menuUrl)}`
-        : "",
+    () => `https://api.qrserver.com/v1/create-qr-code/?size=480x480&format=png&data=${encodeURIComponent(menuUrl)}`,
     [menuUrl]
   );
 
-  async function save(action: Record<string, string>, success: string) {
+  async function save(action: Record<string, string>, success: string): Promise<boolean> {
     setBusy(true);
     setMessage("Saving menu…");
     try {
       const data = await requestMenu(action);
       setMenu(data);
       setMessage(success);
+      return true;
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save changes.");
+      return false;
     } finally {
       setBusy(false);
     }
@@ -265,7 +296,7 @@ export function MenuManager({ ownerName }: { ownerName: string }) {
             Open customer menu
           </a>
           <div className="qr-tip">
-            Menu edits, photos, and stock toggles reflect instantly on the live QR menu.
+            This permanent QR code always points to {menuUrl}. Menu edits, photos, and stock toggles reflect live without changing the QR code.
           </div>
         </aside>
 
@@ -305,8 +336,8 @@ export function MenuManager({ ownerName }: { ownerName: string }) {
             onSubmit={async (event) => {
               event.preventDefault();
               if (!newCategory.trim()) return;
-              await save({ action: "save-category", name: newCategory }, "Category added to the live menu.");
-              setNewCategory("");
+              const ok = await save({ action: "save-category", name: newCategory }, "Category added to the live menu.");
+              if (ok) setNewCategory("");
             }}
           >
             <input
@@ -393,7 +424,7 @@ function NewItemForm({
   categoryId: string;
   categoryName: string;
   busy: boolean;
-  save: (action: Record<string, string>, success: string) => Promise<void>;
+  save: (action: Record<string, string>, success: string) => Promise<boolean>;
 }) {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
@@ -419,7 +450,7 @@ function NewItemForm({
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     if (!name.trim()) return;
-    await save(
+    const ok = await save(
       {
         action: "save-item",
         categoryId,
@@ -431,11 +462,13 @@ function NewItemForm({
       },
       `“${name}” added to the live menu.`
     );
-    setName("");
-    setPrice("");
-    setDescription("");
-    setImage("");
-    setOutOfStock(false);
+    if (ok) {
+      setName("");
+      setPrice("");
+      setDescription("");
+      setImage("");
+      setOutOfStock(false);
+    }
   }
 
   return (
@@ -516,7 +549,7 @@ function ItemEditor({
   item: MenuItem;
   categoryId: string;
   busy: boolean;
-  save: (action: Record<string, string>, success: string) => Promise<void>;
+  save: (action: Record<string, string>, success: string) => Promise<boolean>;
 }) {
   const [name, setName] = useState(item.name);
   const [price, setPrice] = useState(item.price);
@@ -540,7 +573,7 @@ function ItemEditor({
       setUploading(true);
       const compressed = await compressImage(file);
       setImage(compressed);
-      await save(
+      const ok = await save(
         {
           action: "save-item",
           id: item.id,
@@ -553,6 +586,9 @@ function ItemEditor({
         },
         `Photo updated for “${name}”.`
       );
+      if (!ok) {
+        setImage(item.image);
+      }
     } catch (e) {
       console.error("Failed to upload photo:", e);
     } finally {
@@ -642,9 +678,10 @@ function ItemEditor({
             className={`stock-pill-btn ${outOfStock ? "pill-oos" : "pill-instock"}`}
             disabled={busy}
             onClick={async () => {
+              const previous = outOfStock;
               const newOos = !outOfStock;
               setOutOfStock(newOos);
-              await save(
+              const ok = await save(
                 {
                   action: "toggle-stock",
                   id: item.id,
@@ -653,6 +690,9 @@ function ItemEditor({
                 },
                 newOos ? `“${name}” is now marked Out of stock.` : `“${name}” is now marked In stock.`
               );
+              if (!ok) {
+                setOutOfStock(previous);
+              }
             }}
             title="Click to toggle stock status"
           >

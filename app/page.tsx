@@ -1,10 +1,35 @@
-import { getMenu } from "./lib/menu";
+import { getMenu, type MenuCategory } from "./lib/menu";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function Home() {
-  const menu = await getMenu();
+  let menu: MenuCategory[] = [];
+  let loadError: string | null = null;
+  try {
+    menu = await getMenu();
+  } catch (error) {
+    loadError = error instanceof Error ? error.message : "Unable to load the menu right now.";
+  }
+
+  if (loadError) {
+    return (
+      <main className="menu-shell">
+        <header className="menu-topbar">
+          <a className="menu-brand" href="/" aria-label="Shiva’s Cafe menu home">
+            <span className="menu-mark">S</span>
+            <span>Shiva’s Cafe<small>Salal · Gujarat</small></span>
+          </a>
+          <span className="view-only-badge"><span /> Menu only</span>
+        </header>
+        <section className="menu-hero">
+          <p className="eyebrow">Temporarily unavailable</p>
+          <h1>Refreshing the menu…</h1>
+          <p className="hero-copy">{loadError} Please refresh this page in a moment.</p>
+        </section>
+      </main>
+    );
+  }
   return (
     <main className="menu-shell">
       <header className="menu-topbar">
